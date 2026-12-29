@@ -1,0 +1,19 @@
+Sort  (cost=8336.47..8336.51 rows=14 width=18) (actual time=7.872..7.873 rows=9 loops=1)
+  Sort Key: hour_trips.trip_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=11167
+  ->  Subquery Scan on hour_trips  (cost=8115.21..8336.20 rows=14 width=18) (actual time=4.026..7.867 rows=9 loops=1)
+        Filter: ((hour_trips.total_amount > hour_trips.zone_avg) AND (hour_trips.payment_type = 4))
+        Rows Removed by Filter: 11319
+        Buffers: shared hit=11167
+        ->  WindowAgg  (cost=8115.21..8233.96 rows=6816 width=52) (actual time=3.746..7.048 rows=11328 loops=1)
+              Buffers: shared hit=11167
+              ->  Sort  (cost=8114.68..8131.72 rows=6816 width=20) (actual time=3.729..4.348 rows=11328 loops=1)
+                    Sort Key: trips.pu_location_id
+                    Sort Method: quicksort  Memory: 913kB
+                    Buffers: shared hit=11167
+                    ->  Index Scan using ix_trips_pickup on trips  (cost=0.43..7680.69 rows=6816 width=20) (actual time=0.011..2.513 rows=11328 loops=1)
+                          Index Cond: ((pickup_at >= '2026-10-15 18:00:00'::timestamp without time zone) AND (pickup_at < '2026-10-15 19:00:00'::timestamp without time zone))
+                          Buffers: shared hit=11167
+Planning Time: 0.079 ms
+Execution Time: 7.894 ms

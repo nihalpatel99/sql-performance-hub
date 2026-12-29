@@ -1,0 +1,6 @@
+Limit  (cost=0.42..101.23 rows=50 width=26) (actual time=0.005..0.018 rows=50 loops=1)
+  Buffers: shared hit=35
+  ->  Index Scan Backward using ix_trips_dispute on trips  (cost=0.42..144923.09 rows=71876 width=26) (actual time=0.004..0.015 rows=50 loops=1)
+        Buffers: shared hit=35
+Planning Time: 0.063 ms
+Execution Time: 0.025 ms

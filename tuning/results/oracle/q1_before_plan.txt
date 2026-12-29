@@ -1,0 +1,22 @@
+SQL_ID  21rnq0z82dfdu, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ COUNT(*) AS trips, 
+SUM(total_amount) AS revenue FROM trips WHERE TRUNC(pickup_at) = DATE 
+'2026-10-15'
+ 
+Plan hash value: 2514849097
+ 
+-----------------------------------------------------------------------------------------------
+| Id  | Operation          | Name  | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |
+-----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |       |      1 |        |      1 |00:00:01.48 |   96802 |  96797 |
+|   1 |  SORT AGGREGATE    |       |      1 |      1 |      1 |00:00:01.48 |   96802 |  96797 |
+|*  2 |   TABLE ACCESS FULL| TRIPS |      1 |    115K|    149K|00:00:01.48 |   96802 |  96797 |
+-----------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(TRUNC(INTERNAL_FUNCTION("PICKUP_AT"))=TO_DATE(' 2026-10-15 00:00:00', 
+              'syyyy-mm-dd hh24:mi:ss'))
+ 

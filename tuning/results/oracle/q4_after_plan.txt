@@ -1,0 +1,26 @@
+SQL_ID  bn5t3mt8nwjg3, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ trip_id, pickup_at, 
+pu_location_id, total_amount FROM trips WHERE CASE WHEN payment_type = 
+4 THEN pickup_at END IS NOT NULL ORDER BY CASE WHEN payment_type = 4 
+THEN pickup_at END DESC,          CASE WHEN payment_type = 4 THEN 
+trip_id END DESC FETCH FIRST 50 ROWS ONLY
+ 
+Plan hash value: 2197414519
+ 
+------------------------------------------------------------------------------------------------------------
+| Id  | Operation                     | Name             | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |                  |      1 |        |     50 |00:00:00.01 |      35 |
+|*  1 |  COUNT STOPKEY                |                  |      1 |        |     50 |00:00:00.01 |      35 |
+|   2 |   VIEW                        |                  |      1 |     50 |     50 |00:00:00.01 |      35 |
+|   3 |    TABLE ACCESS BY INDEX ROWID| TRIPS            |      1 |  69535 |     50 |00:00:00.01 |      35 |
+|*  4 |     INDEX FULL SCAN DESCENDING| IX_TRIPS_DISPUTE |      1 |      1 |     50 |00:00:00.01 |       3 |
+------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=50)
+   4 - filter("TRIPS"."SYS_NC00013$" IS NOT NULL)
+ 

@@ -1,0 +1,17 @@
+Index Scan using trips_pkey on trips t  (cost=0.43..4419605612477.80 rows=12 width=18) (actual time=1736.971..32743.148 rows=9 loops=1)
+  Filter: ((pickup_at >= '2026-10-15 18:00:00'::timestamp without time zone) AND (pickup_at < '2026-10-15 19:00:00'::timestamp without time zone) AND (payment_type = 4) AND (total_amount > (SubPlan 1)))
+  Rows Removed by Filter: 11578845
+  Buffers: shared hit=905294 read=12148897
+  SubPlan 1
+    ->  Aggregate  (cost=383095.10..383095.11 rows=1 width=32) (actual time=442.540..442.540 rows=1 loops=71)
+          Buffers: shared hit=904798 read=11960757
+          ->  Seq Scan on trips a  (cost=0.00..383095.03 rows=29 width=6) (actual time=18.193..442.484 rows=317 loops=71)
+                Filter: ((pickup_at >= '2026-10-15 18:00:00'::timestamp without time zone) AND (pickup_at < '2026-10-15 19:00:00'::timestamp without time zone) AND (pu_location_id = t.pu_location_id))
+                Rows Removed by Filter: 11578537
+                Buffers: shared hit=904798 read=11960757
+Planning Time: 0.091 ms
+JIT:
+  Functions: 11
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.694 ms (Deform 0.385 ms), Inlining 8.920 ms, Optimization 59.891 ms, Emission 37.885 ms, Total 107.390 ms
+Execution Time: 32743.954 ms

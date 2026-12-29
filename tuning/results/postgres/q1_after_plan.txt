@@ -1,0 +1,11 @@
+Aggregate  (cost=124133.03..124133.04 rows=1 width=40) (actual time=48.658..48.659 rows=1 loops=1)
+  Buffers: shared hit=146428
+  ->  Index Scan using ix_trips_pickup on trips  (cost=0.43..123382.81 rows=150043 width=6) (actual time=0.015..29.487 rows=149091 loops=1)
+        Index Cond: ((pickup_at >= '2026-10-15'::date) AND (pickup_at < '2026-10-16'::date))
+        Buffers: shared hit=146428
+Planning Time: 0.063 ms
+JIT:
+  Functions: 5
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.314 ms (Deform 0.134 ms), Inlining 0.000 ms, Optimization 0.253 ms, Emission 2.773 ms, Total 3.341 ms
+Execution Time: 49.029 ms

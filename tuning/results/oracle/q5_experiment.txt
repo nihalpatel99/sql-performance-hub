@@ -1,0 +1,211 @@
+Version                      Median ms   Index rows read  Same rows
+A current version                794.9               11M        yes
+B zone added to ORDER BY          12.3               785        yes
+C ROW_NUMBER                     932.8               11M        yes
+D ROW_NUMBER, zone added         746.4               11M        yes
+E DESC index                     914.9               11M        yes
+F DESC index, zone added          11.2               785        yes
+
+===== A current version =====
+SQL_ID  377hz39q3whp0, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+/*+ INDEX_DESC(trips ix_trips_zone_pickup) */ pu_location_id, trip_id, 
+pickup_at, total_amount   FROM trips   WHERE pu_location_id = 
+z.location_id   ORDER BY pickup_at DESC, trip_id DESC   FETCH FIRST 3 
+ROWS ONLY ) t ORDER BY t.pu_location_id, t.pickup_at DESC, t.trip_id 
+DESC
+ 
+Plan hash value: 1205468436
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                         | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                  |                      |      1 |        |    785 |00:00:01.38 |   60204 |       |       |          |
+|   1 |  SORT ORDER BY                    |                      |      1 |    795 |    785 |00:00:01.38 |   60204 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS                    |                      |      1 |    795 |    785 |00:00:01.38 |   60204 |       |       |          |
+|   3 |    INDEX FULL SCAN                | SYS_C008918          |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                           | VW_LAT_2D0B8FC8      |    265 |      3 |    785 |00:00:01.38 |   60203 |       |       |          |
+|*  5 |     COUNT STOPKEY                 |                      |    265 |        |    785 |00:00:01.38 |   60203 |       |       |          |
+|   6 |      VIEW                         |                      |    265 |  43694 |    785 |00:00:01.38 |   60203 |       |       |          |
+|*  7 |       SORT ORDER BY STOPKEY       |                      |    265 |  43694 |    785 |00:00:01.38 |   60203 |  2048 |  2048 | 2048  (0)|
+|*  8 |        INDEX RANGE SCAN DESCENDING| IX_TRIPS_ZONE_PICKUP |    265 |  43694 |     11M|00:00:00.75 |   60203 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter(ROWNUM<=3)
+   7 - filter(ROWNUM<=3)
+   8 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 
+
+===== B zone added to ORDER BY =====
+SQL_ID  bgguq5vsc4va7, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+/*+ INDEX_DESC(trips ix_trips_zone_pickup) */ pu_location_id, trip_id, 
+pickup_at, total_amount   FROM trips   WHERE pu_location_id = 
+z.location_id   ORDER BY pu_location_id DESC, pickup_at DESC, trip_id 
+DESC   FETCH FIRST 3 ROWS ONLY ) t ORDER BY t.pu_location_id, 
+t.pickup_at DESC, t.trip_id DESC
+ 
+Plan hash value: 3378932709
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                        | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                 |                      |      1 |        |    785 |00:00:00.01 |     799 |       |       |          |
+|   1 |  SORT ORDER BY                   |                      |      1 |    795 |    785 |00:00:00.01 |     799 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS                   |                      |      1 |    795 |    785 |00:00:00.01 |     799 |       |       |          |
+|   3 |    INDEX FULL SCAN               | SYS_C008918          |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                          | VW_LAT_2D0B8FC8      |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+|*  5 |     COUNT STOPKEY                |                      |    265 |        |    785 |00:00:00.01 |     798 |       |       |          |
+|   6 |      VIEW                        |                      |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+|*  7 |       INDEX RANGE SCAN DESCENDING| IX_TRIPS_ZONE_PICKUP |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter(ROWNUM<=3)
+   7 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 
+
+===== C ROW_NUMBER =====
+SQL_ID  4tu4bkr912qmr, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+* FROM (     SELECT /*+ INDEX_DESC(trips ix_trips_zone_pickup) */ 
+pu_location_id, trip_id, pickup_at, total_amount,            
+ROW_NUMBER() OVER (ORDER BY pickup_at DESC, trip_id DESC) AS rn     
+FROM trips     WHERE pu_location_id = z.location_id   ) WHERE rn <= 3 ) 
+t ORDER BY t.pu_location_id, t.pickup_at DESC, t.trip_id DESC
+ 
+Plan hash value: 659486998
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                        | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                 |                      |      1 |        |    785 |00:00:01.57 |   59941 |       |       |          |
+|   1 |  SORT ORDER BY                   |                      |      1 |    795 |    785 |00:00:01.57 |   59941 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS                   |                      |      1 |    795 |    785 |00:00:01.57 |   59941 |       |       |          |
+|   3 |    INDEX FULL SCAN               | SYS_C008918          |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                          | VW_LAT_2D0B8FC8      |    265 |      3 |    785 |00:00:01.57 |   59940 |       |       |          |
+|*  5 |     VIEW                         |                      |    265 |      3 |    785 |00:00:01.57 |   59940 |       |       |          |
+|*  6 |      WINDOW SORT PUSHED RANK     |                      |    265 |  43694 |    785 |00:00:01.57 |   59940 |  2048 |  2048 | 2048  (0)|
+|*  7 |       INDEX RANGE SCAN DESCENDING| IX_TRIPS_ZONE_PICKUP |    265 |  43694 |     11M|00:00:00.79 |   59940 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter("RN"<=3)
+   6 - filter(ROW_NUMBER() OVER ( ORDER BY "PICKUP_AT" DESC ,"TRIP_ID" DESC )<=3)
+   7 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 
+
+===== D ROW_NUMBER, zone added =====
+SQL_ID  b1g8da3j4p2xq, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+* FROM (     SELECT /*+ INDEX_DESC(trips ix_trips_zone_pickup) */ 
+pu_location_id, trip_id, pickup_at, total_amount,            
+ROW_NUMBER() OVER (ORDER BY pu_location_id DESC, pickup_at DESC, 
+trip_id DESC) AS rn     FROM trips     WHERE pu_location_id = 
+z.location_id   ) WHERE rn <= 3 ) t ORDER BY t.pu_location_id, 
+t.pickup_at DESC, t.trip_id DESC
+ 
+Plan hash value: 4204100428
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                        | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                 |                      |      1 |        |    785 |00:00:01.49 |   59941 |       |       |          |
+|   1 |  SORT ORDER BY                   |                      |      1 |    795 |    785 |00:00:01.49 |   59941 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS                   |                      |      1 |    795 |    785 |00:00:01.49 |   59941 |       |       |          |
+|   3 |    INDEX FULL SCAN               | SYS_C008918          |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                          | VW_LAT_2D0B8FC8      |    265 |      3 |    785 |00:00:01.49 |   59940 |       |       |          |
+|*  5 |     VIEW                         |                      |    265 |      3 |    785 |00:00:01.49 |   59940 |       |       |          |
+|*  6 |      WINDOW BUFFER PUSHED RANK   |                      |    265 |      3 |    785 |00:00:01.49 |   59940 |  2048 |  2048 | 2048  (0)|
+|*  7 |       INDEX RANGE SCAN DESCENDING| IX_TRIPS_ZONE_PICKUP |    265 |      3 |     11M|00:00:00.82 |   59940 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter("RN"<=3)
+   6 - filter(ROW_NUMBER() OVER ( ORDER BY "PU_LOCATION_ID" DESC ,"PICKUP_AT" DESC ,"TRIP_ID" DESC )<=3)
+   7 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 
+
+===== E DESC index =====
+SQL_ID  0vdqaqym4v1g8, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+/*+ INDEX(trips ix_q5_test) */ pu_location_id, trip_id, pickup_at, 
+total_amount   FROM trips   WHERE pu_location_id = z.location_id   
+ORDER BY pickup_at DESC, trip_id DESC   FETCH FIRST 3 ROWS ONLY ) t 
+ORDER BY t.pu_location_id, t.pickup_at DESC, t.trip_id DESC
+ 
+Plan hash value: 4286129406
+ 
+-----------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                  | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT           |                 |      1 |        |    785 |00:00:01.47 |   64025 |       |       |          |
+|   1 |  SORT ORDER BY             |                 |      1 |    795 |    785 |00:00:01.47 |   64025 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS             |                 |      1 |    795 |    785 |00:00:01.47 |   64025 |       |       |          |
+|   3 |    INDEX FULL SCAN         | SYS_C008918     |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                    | VW_LAT_2D0B8FC8 |    265 |      3 |    785 |00:00:01.47 |   64024 |       |       |          |
+|*  5 |     COUNT STOPKEY          |                 |    265 |        |    785 |00:00:01.47 |   64024 |       |       |          |
+|   6 |      VIEW                  |                 |    265 |  43694 |    785 |00:00:01.47 |   64024 |       |       |          |
+|*  7 |       SORT ORDER BY STOPKEY|                 |    265 |  43694 |    785 |00:00:01.47 |   64024 |  2048 |  2048 | 2048  (0)|
+|*  8 |        INDEX RANGE SCAN    | IX_Q5_TEST      |    265 |  43694 |     11M|00:00:00.78 |   64024 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter(ROWNUM<=3)
+   7 - filter(ROWNUM<=3)
+   8 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 
+
+===== F DESC index, zone added =====
+SQL_ID  89n8wjd7cygsu, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+/*+ INDEX(trips ix_q5_test) */ pu_location_id, trip_id, pickup_at, 
+total_amount   FROM trips   WHERE pu_location_id = z.location_id   
+ORDER BY pu_location_id, pickup_at DESC, trip_id DESC   FETCH FIRST 3 
+ROWS ONLY ) t ORDER BY t.pu_location_id, t.pickup_at DESC, t.trip_id 
+DESC
+ 
+Plan hash value: 1451763221
+ 
+------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation             | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT      |                 |      1 |        |    785 |00:00:00.01 |     800 |       |       |          |
+|   1 |  SORT ORDER BY        |                 |      1 |    795 |    785 |00:00:00.01 |     800 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS        |                 |      1 |    795 |    785 |00:00:00.01 |     800 |       |       |          |
+|   3 |    INDEX FULL SCAN    | SYS_C008918     |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW               | VW_LAT_2D0B8FC8 |    265 |      3 |    785 |00:00:00.01 |     799 |       |       |          |
+|*  5 |     COUNT STOPKEY     |                 |    265 |        |    785 |00:00:00.01 |     799 |       |       |          |
+|   6 |      VIEW             |                 |    265 |      3 |    785 |00:00:00.01 |     799 |       |       |          |
+|*  7 |       INDEX RANGE SCAN| IX_Q5_TEST      |    265 |  43694 |    785 |00:00:00.01 |     799 |       |       |          |
+------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter(ROWNUM<=3)
+   7 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 

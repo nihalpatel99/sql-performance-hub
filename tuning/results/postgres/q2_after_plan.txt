@@ -1,0 +1,16 @@
+Finalize Aggregate  (cost=8243.98..8243.99 rows=1 width=40) (actual time=19.717..22.169 rows=1 loops=1)
+  Buffers: shared hit=1560
+  ->  Gather  (cost=8243.75..8243.96 rows=2 width=40) (actual time=19.693..22.160 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1560
+        ->  Partial Aggregate  (cost=7243.75..7243.76 rows=1 width=40) (actual time=8.749..8.750 rows=1 loops=3)
+              Buffers: shared hit=1560
+              ->  Parallel Index Only Scan using ix_trips_zone_pickup on trips  (cost=0.56..6899.84 rows=68782 width=6) (actual time=0.041..5.105 rows=50759 loops=3)
+                    Index Cond: ((pu_location_id = 132) AND (pickup_at >= '2026-10-01'::date) AND (pickup_at < '2026-11-01'::date))
+                    Heap Fetches: 0
+                    Buffers: shared hit=1560
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.093 ms
+Execution Time: 22.190 ms

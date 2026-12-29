@@ -1,0 +1,26 @@
+SQL_ID  5fz3mpz9vpt0r, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ pu_location_id, trip_id, 
+pickup_at, total_amount FROM (   SELECT pu_location_id, trip_id, 
+pickup_at, total_amount,          ROW_NUMBER() OVER (            
+PARTITION BY pu_location_id ORDER BY pickup_at DESC, trip_id DESC       
+   ) AS rn   FROM trips ) x WHERE rn <= 3 ORDER BY pu_location_id, 
+pickup_at DESC, trip_id DESC
+ 
+Plan hash value: 544319606
+ 
+--------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                | Name  | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT         |       |      1 |        |    785 |00:00:02.02 |   96802 |  96797 |       |       |          |
+|*  1 |  VIEW                    |       |      1 |    786 |    785 |00:00:02.02 |   96802 |  96797 |       |       |          |
+|*  2 |   WINDOW SORT PUSHED RANK|       |      1 |     11M|    785 |00:00:02.02 |   96802 |  96797 |  4021K|   856K| 3574K (0)|
+|   3 |    TABLE ACCESS FULL     | TRIPS |      1 |     11M|     11M|00:00:00.33 |   96802 |  96797 |       |       |          |
+--------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter("RN"<=3)
+   2 - filter(ROW_NUMBER() OVER ( PARTITION BY "PU_LOCATION_ID" ORDER BY "PICKUP_AT" DESC ,"TRIP_ID" DESC )<=3)
+ 

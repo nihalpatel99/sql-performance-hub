@@ -1,0 +1,18 @@
+Finalize Aggregate  (cost=254428.99..254429.00 rows=1 width=40) (actual time=548.233..551.800 rows=1 loops=1)
+  Buffers: shared hit=934 read=180271
+  ->  Gather  (cost=254428.76..254428.97 rows=2 width=40) (actual time=547.909..551.753 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=934 read=180271
+        ->  Partial Aggregate  (cost=253428.76..253428.77 rows=1 width=40) (actual time=533.944..533.945 rows=1 loops=3)
+              Buffers: shared hit=934 read=180271
+              ->  Parallel Seq Scan on trips  (cost=0.00..253308.58 rows=24035 width=6) (actual time=15.436..526.350 rows=49697 loops=3)
+                    Filter: (date_trunc('day'::text, pickup_at) = '2026-10-15'::date)
+                    Rows Removed by Filter: 3809921
+                    Buffers: shared hit=934 read=180271
+Planning Time: 0.074 ms
+JIT:
+  Functions: 17
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 1.712 ms (Deform 0.553 ms), Inlining 0.000 ms, Optimization 0.877 ms, Emission 11.990 ms, Total 14.579 ms
+Execution Time: 552.411 ms

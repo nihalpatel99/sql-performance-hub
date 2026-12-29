@@ -1,0 +1,97 @@
+level,key,field,source_a,value_a,source_b,value_b,status
+month,2009-01,row_count,postgres,3,oracle,3,MATCH
+month,2009-01,sum_trip_distance,postgres,31.85,oracle,31.85,MATCH
+month,2009-01,sum_fare_amount,postgres,138.50,oracle,138.5,MATCH
+month,2009-01,sum_tip_amount,postgres,22.32,oracle,22.32,MATCH
+month,2009-01,sum_tolls_amount,postgres,22.38,oracle,22.38,MATCH
+month,2009-01,sum_total_amount,postgres,196.70,oracle,196.7,MATCH
+month,2009-01,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2009-01,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2009-01,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2009-01,nulls_passenger_count,postgres,0,oracle,0,MATCH
+month,2009-01,nulls_payment_type,postgres,0,oracle,0,MATCH
+month,2026-07,row_count,postgres,14,oracle,14,MATCH
+month,2026-07,sum_trip_distance,postgres,32.24,oracle,32.24,MATCH
+month,2026-07,sum_fare_amount,postgres,193.90,oracle,193.9,MATCH
+month,2026-07,sum_tip_amount,postgres,42.94,oracle,42.94,MATCH
+month,2026-07,sum_tolls_amount,postgres,7.46,oracle,7.46,MATCH
+month,2026-07,sum_total_amount,postgres,324.80,oracle,324.8,MATCH
+month,2026-07,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2026-07,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2026-07,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2026-07,nulls_passenger_count,postgres,0,oracle,0,MATCH
+month,2026-07,nulls_payment_type,postgres,0,oracle,0,MATCH
+month,2026-08,row_count,postgres,3336703,oracle,3336703,MATCH
+month,2026-08,sum_trip_distance,postgres,16363994.26,oracle,16363994.26,MATCH
+month,2026-08,sum_fare_amount,postgres,70634696.80,oracle,70634696.8,MATCH
+month,2026-08,sum_tip_amount,postgres,9141946.95,oracle,9141946.95,MATCH
+month,2026-08,sum_tolls_amount,postgres,2016870.06,oracle,2016870.06,MATCH
+month,2026-08,sum_total_amount,postgres,100346423.55,oracle,100346423.55,MATCH
+month,2026-08,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2026-08,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2026-08,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2026-08,nulls_passenger_count,postgres,921181,oracle,921181,MATCH
+month,2026-08,nulls_payment_type,postgres,0,oracle,0,MATCH
+month,2026-09,row_count,postgres,3876026,oracle,3876026,MATCH
+month,2026-09,sum_trip_distance,postgres,19261703.09,oracle,19261703.09,MATCH
+month,2026-09,sum_fare_amount,postgres,89528232.59,oracle,89528232.59,MATCH
+month,2026-09,sum_tip_amount,postgres,10787460.99,oracle,10787460.99,MATCH
+month,2026-09,sum_tolls_amount,postgres,2386246.58,oracle,2386246.58,MATCH
+month,2026-09,sum_total_amount,postgres,124556175.58,oracle,124556175.58,MATCH
+month,2026-09,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2026-09,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2026-09,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2026-09,nulls_passenger_count,postgres,1190413,oracle,1190413,MATCH
+month,2026-09,nulls_payment_type,postgres,0,oracle,0,MATCH
+month,2026-10,row_count,postgres,4366078,oracle,4366068,MISMATCH
+month,2026-10,sum_trip_distance,postgres,20352357.79,oracle,20352324.37,MISMATCH
+month,2026-10,sum_fare_amount,postgres,99919680.73,oracle,99919521.43,MISMATCH
+month,2026-10,sum_tip_amount,postgres,12305334.59,oracle,12305294.38,MISMATCH
+month,2026-10,sum_tolls_amount,postgres,2742906.73,oracle,2742899.27,MISMATCH
+month,2026-10,sum_total_amount,postgres,139525280.90,oracle,139525010.93,MISMATCH
+month,2026-10,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2026-10,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2026-10,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2026-10,nulls_passenger_count,postgres,1324730,oracle,1324730,MATCH
+month,2026-10,nulls_payment_type,postgres,0,oracle,0,MATCH
+month,2026-11,row_count,postgres,30,oracle,30,MATCH
+month,2026-11,sum_trip_distance,postgres,77.02,oracle,77.02,MATCH
+month,2026-11,sum_fare_amount,postgres,554.10,oracle,554.1,MATCH
+month,2026-11,sum_tip_amount,postgres,117.47,oracle,117.47,MATCH
+month,2026-11,sum_tolls_amount,postgres,7.46,oracle,7.46,MATCH
+month,2026-11,sum_total_amount,postgres,850.78,oracle,850.78,MATCH
+month,2026-11,nulls_dropoff_at,postgres,0,oracle,0,MATCH
+month,2026-11,nulls_pu_location_id,postgres,0,oracle,0,MATCH
+month,2026-11,nulls_do_location_id,postgres,0,oracle,0,MATCH
+month,2026-11,nulls_passenger_count,postgres,0,oracle,0,MATCH
+month,2026-11,nulls_payment_type,postgres,0,oracle,0,MATCH
+day,2026-10-15,row_count,postgres,149091,oracle,149081,MISMATCH
+day,2026-10-15,sum_trip_distance,postgres,917348.25,oracle,917314.83,MISMATCH
+day,2026-10-15,sum_fare_amount,postgres,3525217.80,oracle,3525058.5,MISMATCH
+day,2026-10-15,sum_tip_amount,postgres,465560.38,oracle,465520.17,MISMATCH
+day,2026-10-15,sum_tolls_amount,postgres,95011.84,oracle,95004.38,MISMATCH
+day,2026-10-15,sum_total_amount,postgres,4954646.00,oracle,4954376.03,MISMATCH
+trip,202610000251979,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000303101,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000303102,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000307471,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592329,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592330,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592331,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592332,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592333,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592334,,postgres,present,oracle,,MISSING_IN_ORACLE
+trip,202610000592335,fare_amount,postgres,9.30,oracle,19.3,MISMATCH
+trip,202610000592335,total_amount,postgres,15.05,oracle,25.05,MISMATCH
+daily_revenue,2026-08-01 to 2026-11-01,all days and zones,postgres trips,22279,postgres daily_revenue,22279,MATCH
+daily_revenue,2026-10-15 zone 138,trips,oracle trips,4398,oracle daily_revenue,4400,MISMATCH
+daily_revenue,2026-10-15 zone 138,revenue,oracle trips,329071.98,oracle daily_revenue,329215.17,MISMATCH
+daily_revenue,2026-10-15 zone 141,trips,oracle trips,3393,oracle daily_revenue,3394,MISMATCH
+daily_revenue,2026-10-15 zone 141,revenue,oracle trips,86632.7,oracle daily_revenue,86656.05,MISMATCH
+daily_revenue,2026-10-15 zone 161,revenue,oracle trips,216780.55,oracle daily_revenue,216770.55,MISMATCH
+daily_revenue,2026-10-15 zone 162,trips,oracle trips,4939,oracle daily_revenue,4941,MISMATCH
+daily_revenue,2026-10-15 zone 162,revenue,oracle trips,143397.66,oracle daily_revenue,143437.51,MISMATCH
+daily_revenue,2026-10-15 zone 237,trips,oracle trips,7694,oracle daily_revenue,7698,MISMATCH
+daily_revenue,2026-10-15 zone 237,revenue,oracle trips,184455.12,oracle daily_revenue,184516.94,MISMATCH
+daily_revenue,2026-10-15 zone 263,trips,oracle trips,2734,oracle daily_revenue,2735,MISMATCH
+daily_revenue,2026-10-15 zone 263,revenue,oracle trips,69862.24,oracle daily_revenue,69874,MISMATCH

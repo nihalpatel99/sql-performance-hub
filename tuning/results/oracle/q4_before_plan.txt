@@ -1,0 +1,25 @@
+SQL_ID  bbck9vvpfbjn9, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ trip_id, pickup_at, 
+pu_location_id, total_amount FROM trips WHERE payment_type = 4 ORDER BY 
+pickup_at DESC, trip_id DESC FETCH FIRST 50 ROWS ONLY
+ 
+Plan hash value: 4219228610
+ 
+-------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation               | Name  | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |  OMem |  1Mem | Used-Mem |
+-------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT        |       |      1 |        |     50 |00:00:00.25 |   96802 |  96797 |       |       |          |
+|*  1 |  COUNT STOPKEY          |       |      1 |        |     50 |00:00:00.25 |   96802 |  96797 |       |       |          |
+|   2 |   VIEW                  |       |      1 |  69535 |     50 |00:00:00.25 |   96802 |  96797 |       |       |          |
+|*  3 |    SORT ORDER BY STOPKEY|       |      1 |  69535 |     50 |00:00:00.25 |   96802 |  96797 |   115K|   115K|  102K (0)|
+|*  4 |     TABLE ACCESS FULL   | TRIPS |      1 |  69535 |  69535 |00:00:00.25 |   96802 |  96797 |       |       |          |
+-------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=50)
+   3 - filter(ROWNUM<=50)
+   4 - filter("PAYMENT_TYPE"=4)
+ 

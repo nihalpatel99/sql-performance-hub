@@ -1,0 +1,16 @@
+Sort  (cost=234.41..236.40 rows=795 width=26) (actual time=1.340..1.369 rows=785 loops=1)
+  Sort Key: trips.pu_location_id, trips.pickup_at DESC, trips.trip_id DESC
+  Sort Method: quicksort  Memory: 61kB
+  Buffers: shared hit=1255
+  ->  Nested Loop  (cost=0.56..196.11 rows=795 width=26) (actual time=0.019..1.261 rows=785 loops=1)
+        Buffers: shared hit=1255
+        ->  Seq Scan on zones z  (cost=0.00..5.65 rows=265 width=4) (actual time=0.005..0.020 rows=265 loops=1)
+              Buffers: shared hit=3
+        ->  Limit  (cost=0.56..0.69 rows=3 width=26) (actual time=0.004..0.004 rows=3 loops=265)
+              Buffers: shared hit=1252
+              ->  Index Only Scan Backward using ix_trips_zone_pickup on trips  (cost=0.56..2270.20 rows=52894 width=26) (actual time=0.004..0.004 rows=3 loops=265)
+                    Index Cond: (pu_location_id = z.location_id)
+                    Heap Fetches: 0
+                    Buffers: shared hit=1252
+Planning Time: 0.084 ms
+Execution Time: 1.407 ms

@@ -1,0 +1,31 @@
+SQL_ID  d1pcqzrywc9v1, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ t.pu_location_id, t.trip_id, 
+t.pickup_at, t.total_amount FROM zones z CROSS JOIN LATERAL (   SELECT 
+/*+ INDEX_DESC(trips ix_trips_zone_pickup) */          pu_location_id, 
+trip_id, pickup_at, total_amount   FROM trips   WHERE pu_location_id = 
+z.location_id   ORDER BY pu_location_id DESC, pickup_at DESC, trip_id 
+DESC   FETCH FIRST 3 ROWS ONLY ) t ORDER BY t.pu_location_id, 
+t.pickup_at DESC, t.trip_id DESC
+ 
+Plan hash value: 3378932709
+ 
+----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                        | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                 |                      |      1 |        |    785 |00:00:00.01 |     799 |       |       |          |
+|   1 |  SORT ORDER BY                   |                      |      1 |    795 |    785 |00:00:00.01 |     799 | 50176 | 50176 |45056  (0)|
+|   2 |   NESTED LOOPS                   |                      |      1 |    795 |    785 |00:00:00.01 |     799 |       |       |          |
+|   3 |    INDEX FULL SCAN               | SYS_C008918          |      1 |    265 |    265 |00:00:00.01 |       1 |       |       |          |
+|   4 |    VIEW                          | VW_LAT_2D0B8FC8      |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+|*  5 |     COUNT STOPKEY                |                      |    265 |        |    785 |00:00:00.01 |     798 |       |       |          |
+|   6 |      VIEW                        |                      |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+|*  7 |       INDEX RANGE SCAN DESCENDING| IX_TRIPS_ZONE_PICKUP |    265 |      3 |    785 |00:00:00.01 |     798 |       |       |          |
+----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   5 - filter(ROWNUM<=3)
+   7 - access("PU_LOCATION_ID"="Z"."LOCATION_ID")
+ 

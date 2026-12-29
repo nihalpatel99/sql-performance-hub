@@ -1,0 +1,22 @@
+Limit  (cost=243217.50..243223.33 rows=50 width=26) (actual time=466.310..470.423 rows=50 loops=1)
+  Buffers: shared hit=13892 read=167439
+  ->  Gather Merge  (cost=243217.50..249723.28 rows=55760 width=26) (actual time=460.316..464.423 rows=50 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=13892 read=167439
+        ->  Sort  (cost=242217.47..242287.17 rows=27880 width=26) (actual time=432.969..432.973 rows=34 loops=3)
+              Sort Key: pickup_at DESC, trip_id DESC
+              Sort Method: top-N heapsort  Memory: 31kB
+              Buffers: shared hit=13892 read=167439
+              Worker 0:  Sort Method: top-N heapsort  Memory: 32kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 32kB
+              ->  Parallel Seq Scan on trips  (cost=0.00..241291.32 rows=27880 width=26) (actual time=5.003..425.871 rows=23178 loops=3)
+                    Filter: (payment_type = 4)
+                    Rows Removed by Filter: 3836440
+                    Buffers: shared hit=13766 read=167439
+Planning Time: 0.115 ms
+JIT:
+  Functions: 13
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 2.120 ms (Deform 1.095 ms), Inlining 0.000 ms, Optimization 1.550 ms, Emission 18.952 ms, Total 22.622 ms
+Execution Time: 471.210 ms

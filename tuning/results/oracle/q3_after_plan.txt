@@ -1,0 +1,30 @@
+SQL_ID  gmx708p6nusyu, child number 0
+-------------------------------------
+WITH hour_trips AS (   SELECT /*+ INDEX(trips ix_trips_pickup) */       
+   trip_id, pu_location_id, payment_type, total_amount,          
+AVG(total_amount) OVER (PARTITION BY pu_location_id) AS zone_avg   FROM 
+trips   WHERE pickup_at >= TIMESTAMP '2026-10-15 18:00:00'     AND 
+pickup_at <  TIMESTAMP '2026-10-15 19:00:00' ) SELECT /*+ 
+GATHER_PLAN_STATISTICS */ trip_id, pu_location_id, total_amount FROM 
+hour_trips WHERE payment_type = 4   AND total_amount > zone_avg ORDER 
+BY trip_id
+ 
+Plan hash value: 2866689133
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                              | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                       |                 |      1 |        |      9 |00:00:00.01 |   11229 |       |       |          |
+|   1 |  SORT ORDER BY                         |                 |      1 |  32819 |      9 |00:00:00.01 |   11229 |  2048 |  2048 | 2048  (0)|
+|*  2 |   VIEW                                 |                 |      1 |  32819 |      9 |00:00:00.01 |   11229 |       |       |          |
+|   3 |    WINDOW SORT                         |                 |      1 |  32819 |  11328 |00:00:00.01 |   11229 |   832K|   511K|  739K (0)|
+|   4 |     TABLE ACCESS BY INDEX ROWID BATCHED| TRIPS           |      1 |  32819 |  11328 |00:00:00.01 |   11229 |       |       |          |
+|*  5 |      INDEX RANGE SCAN                  | IX_TRIPS_PICKUP |      1 |  32819 |  11328 |00:00:00.01 |      39 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(("PAYMENT_TYPE"=4 AND "TOTAL_AMOUNT">"ZONE_AVG"))
+   5 - access("PICKUP_AT">=TIMESTAMP' 2026-10-15 18:00:00.000000000' AND "PICKUP_AT"<TIMESTAMP' 2026-10-15 19:00:00.000000000')
+ 

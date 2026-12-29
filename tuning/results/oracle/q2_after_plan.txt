@@ -1,0 +1,22 @@
+SQL_ID  g2h47xk9jxaxt, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ COUNT(*) AS trips, 
+SUM(total_amount) AS revenue FROM trips WHERE pu_location_id = 132   
+AND pickup_at >= DATE '2026-10-01'   AND pickup_at <  DATE '2026-11-01'
+ 
+Plan hash value: 3286133948
+ 
+----------------------------------------------------------------------------------------------------
+| Id  | Operation         | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+----------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                      |      1 |        |      1 |00:00:00.02 |     795 |
+|   1 |  SORT AGGREGATE   |                      |      1 |      1 |      1 |00:00:00.02 |     795 |
+|*  2 |   INDEX RANGE SCAN| IX_TRIPS_ZONE_PICKUP |      1 |    169K|    152K|00:00:00.01 |     795 |
+----------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PU_LOCATION_ID"=132 AND "PICKUP_AT">=TIMESTAMP' 2026-10-01 00:00:00' AND 
+              "PICKUP_AT"<TIMESTAMP' 2026-11-01 00:00:00')
+ 

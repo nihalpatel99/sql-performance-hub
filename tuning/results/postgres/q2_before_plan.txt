@@ -1,0 +1,18 @@
+Finalize Aggregate  (cost=266684.26..266684.27 rows=1 width=40) (actual time=300.197..302.924 rows=1 loops=1)
+  Buffers: shared hit=1511 read=179694
+  ->  Gather  (cost=266684.03..266684.24 rows=2 width=40) (actual time=299.925..302.888 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1511 read=179694
+        ->  Partial Aggregate  (cost=265684.03..265684.04 rows=1 width=40) (actual time=284.210..284.211 rows=1 loops=3)
+              Buffers: shared hit=1511 read=179694
+              ->  Parallel Seq Scan on trips  (cost=0.00..265325.84 rows=71637 width=6) (actual time=5.631..276.676 rows=50759 loops=3)
+                    Filter: ((pickup_at >= '2026-10-01'::date) AND (pickup_at < '2026-11-01'::date) AND (pu_location_id = 132))
+                    Rows Removed by Filter: 3808859
+                    Buffers: shared hit=1511 read=179694
+Planning Time: 0.087 ms
+JIT:
+  Functions: 17
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 1.293 ms (Deform 0.488 ms), Inlining 0.000 ms, Optimization 0.883 ms, Emission 15.986 ms, Total 18.161 ms
+Execution Time: 303.447 ms

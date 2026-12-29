@@ -1,0 +1,17 @@
+Subquery Scan on x  (cost=2201842.12..2576780.72 rows=11536573 width=26) (actual time=6461.606..8053.828 rows=785 loops=1)
+  Buffers: shared hit=14023 read=167182, temp read=116008 written=116215
+  ->  WindowAgg  (cost=2201842.12..2461414.99 rows=11536573 width=34) (actual time=6461.603..8053.700 rows=785 loops=1)
+        Run Condition: (row_number() OVER (?) <= 3)
+        Buffers: shared hit=14023 read=167182, temp read=116008 written=116215
+        ->  Sort  (cost=2201842.10..2230683.53 rows=11536573 width=26) (actual time=6461.551..7555.720 rows=11578854 loops=1)
+              Sort Key: trips.pu_location_id, trips.pickup_at DESC, trips.trip_id DESC
+              Sort Method: external merge  Disk: 464032kB
+              Buffers: shared hit=14023 read=167182, temp read=116008 written=116215
+              ->  Seq Scan on trips  (cost=0.00..296570.73 rows=11536573 width=26) (actual time=91.787..1160.244 rows=11578854 loops=1)
+                    Buffers: shared hit=14023 read=167182
+Planning Time: 0.084 ms
+JIT:
+  Functions: 8
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.468 ms (Deform 0.192 ms), Inlining 5.633 ms, Optimization 53.345 ms, Emission 32.758 ms, Total 92.203 ms
+Execution Time: 8080.624 ms
